@@ -3,11 +3,11 @@ val = str2double(source.String);
 
 switch source.Tag
 	case 'edit_mep_begin'
-		h_line = app.h_t_min_line;
+		h_line = app.h_line_mep_beg;
 	case 'edit_mep_end'
-		h_line = app.h_t_max_line;
+		h_line = app.h_line_mep_end;
 	case 'edit_mep_dur'
-		h_line = app.h_t_max_line;
+		h_line = app.h_line_mep_end;
 		h_beg_edit = findobj(source.Parent, 'Tag', 'edit_mep_begin');
 		val = str2double(h_beg_edit.String) + str2double(source.String);
 		h_end_edit = findobj(source.Parent, 'Tag', 'edit_mep_end');

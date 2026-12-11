@@ -3,8 +3,8 @@ function mep_line_drag_endfcn(h_line)
 app = h_line.UserData;
 
 % get min & max line x values
-mep_start_time = app.h_t_min_line.XData(1);
-mep_end_time = app.h_t_max_line.XData(1);
+mep_start_time = app.h_line_mep_beg.XData(1);
+mep_end_time = app.h_line_mep_end.XData(1);
 
 % update values in the EMG Data figure
 app.h_edit_mep_begin.String = num2str(mep_start_time, '%.2f');

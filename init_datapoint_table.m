@@ -231,8 +231,8 @@ if any(isnan(tbl.MEPAUC_uV_ms))
 	for row_cnt = 1:height(tbl)
 
 		% mep beg & end times 
-		mep_start_time = app.h_t_min_line.XData(1);
-		mep_end_time = app.h_t_max_line.XData(1);
+		mep_start_time = app.h_line_mep_beg.XData(1);
+		mep_end_time = app.h_line_mep_end.XData(1);
 
 		% if SICI/ICF and ISI > 0, shift the data by ISI ms
 		if app.CheckBoxSici.Value == 1 && tbl.ISI_ms(row_cnt) > 0

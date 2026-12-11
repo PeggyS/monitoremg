@@ -1,8 +1,8 @@
 function update_sici_mep_latency(app, info_var, epochs_used)
 
 % get the mep latency /begin and end
-mep_start_time = app.h_t_min_line.XData(1);
-mep_end_time = app.h_t_max_line.XData(1);
+mep_start_time = app.h_line_mep_beg.XData(1);
+mep_end_time = app.h_line_mep_end.XData(1);
 
 % update the displayed number
 str_format = '%4.1f';
@@ -32,7 +32,7 @@ if isprop(app, 'mep_info')
 
 	% if the value has changed from the one stored in the app (most likely from
 	% being read in from the info file)
-	if isfield(app.mep_info, 'mep_beg_t') && abs(app.mep_info.mep_beg_t - app.h_t_min_line.XData(1)) > 0.05
+	if isfield(app.mep_info, 'mep_beg_t') && abs(app.mep_info.mep_beg_t - app.h_line_mep_beg.XData(1)) > 0.05
 		% update info and flag it to be saved
 		% update the analysis date
 		app.h_edit_mep_done_when.String = datestr(now, 'yyyy-mm-dd HH:MM:SS');

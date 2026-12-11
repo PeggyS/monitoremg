@@ -69,8 +69,8 @@ latency = app.h_uitable.Data{new_row_to_show, latency_col};
 mep_end = app.h_uitable.Data{new_row_to_show, mep_end_col};
 
 % move the mep lines
-app.h_t_min_line.XData = [latency latency];
-app.h_t_max_line.XData = [mep_end mep_end];
+app.h_line_mep_beg.XData = [latency latency];
+app.h_line_mep_end.XData = [mep_end mep_end];
 % update edit boxes
 app.h_edit_mep_begin.String = num2str(latency, '%.2f');
 app.h_edit_mep_end.String = num2str(mep_end, '%.2f');
@@ -207,14 +207,14 @@ end
 % 		val = app.sici_ui.(st_var_latency).UserData.mep_beg_t;
 % 		if abs(str2double(app.h_edit_mep_begin.String) - val) > 0.05
 % 			app.h_edit_mep_begin.String = num2str(val);
-% 			app.h_t_min_line.XData = [val val];
+% 			app.h_line_mep_beg.XData = [val val];
 % 			dur = str2double(app.h_edit_mep_end.String) - val;
 % 			app.h_edit_mep_dur.String = num2str(dur);
 % 		end
 % 		val = app.sici_ui.(st_var_latency).UserData.mep_end_t;
 % 		if abs(str2double(app.h_edit_mep_end.String) - val) > 0.05
 % 			app.h_edit_mep_end.String = num2str(val);
-% 			app.h_t_max_line.XData = [val val];
+% 			app.h_line_mep_end.XData = [val val];
 % 			dur = val - str2double(app.h_edit_mep_begin.String);
 % 			app.h_edit_mep_dur.String = num2str(dur);
 % 		end

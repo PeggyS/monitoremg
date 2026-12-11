@@ -4,8 +4,8 @@ function rc_boltzman_fit(source,event, app) %#ok<INUSL>
 norm_factor = str2double(app.rc_fit_ui.edNormFactor.String);
 
 % mep begin & end lines
-mep_begin = app.h_t_min_line.XData(1);
-mep_end = app.h_t_max_line.XData(1);
+mep_begin = app.h_line_mep_beg.XData(1);
+mep_end = app.h_line_mep_end.XData(1);
 
 
 stimulator = []; % stimulator & mode: magstim, bistim, simultaneous_discharge

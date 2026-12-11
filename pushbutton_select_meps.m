@@ -75,8 +75,8 @@ end
 app.h_cs_line.XData = -isi_val*[1 1];
 
 % mep_begin & end times
-mep_beg_time = app.h_t_min_line.XData(1);
-mep_end_time = app.h_t_max_line.XData(1);
+mep_beg_time = app.h_line_mep_beg.XData(1);
+mep_end_time = app.h_line_mep_end.XData(1);
 for r_cnt = 1:length(all_rows)
 	this_row = all_rows(r_cnt);
 	% this row's data

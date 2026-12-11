@@ -301,12 +301,12 @@ if isempty(app.emg_data_fig) || ~isgraphics(app.emg_data_fig)
 	app.h_cs_line = line(app.h_disp_emg_axes, [0 0], [-1e6 1e6], 'Color', 'red', 'Visible', 'off');
 
 	% min & max vertical lines - draggable
-	app.h_t_min_line = line(app.h_disp_emg_axes, [mep_beg_t mep_beg_t], [-1e6 1e6], ...
+	app.h_line_mep_beg = line(app.h_disp_emg_axes, [mep_beg_t mep_beg_t], [-1e6 1e6], ...
 	  'LineWidth', 2, 'Color', [0 0.9 0], 'UserData', app, 'Tag', 'mep_begin_line');
-	draggable(app.h_t_min_line, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
-	app.h_t_max_line = line(app.h_disp_emg_axes, [mep_end_t mep_end_t], [-1e6 1e6], ...
+	draggable(app.h_line_mep_beg, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
+	app.h_line_mep_end = line(app.h_disp_emg_axes, [mep_end_t mep_end_t], [-1e6 1e6], ...
 	  'LineWidth', 2, 'Color', [0 0.9 0], 'UserData', app, 'Tag', 'mep_end_line');
-	draggable(app.h_t_max_line, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
+	draggable(app.h_line_mep_end, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
 	
 	% pre-stim emg line
 	app.h_pre_stim_emg_line = line(app.h_disp_emg_axes, ...
@@ -334,8 +334,8 @@ else % figure already exist, reset to defaults
 	app.h_emg_line = line(app.h_disp_emg_axes, t, zeros(1, seg_num_points), 'LineWidth', 3) ;
 
 	% reset the mep min max lines
-	app.h_t_min_line.XData = [mep_beg_t mep_beg_t];
-	app.h_t_max_line.XData = [mep_end_t mep_end_t];
+	app.h_line_mep_beg.XData = [mep_beg_t mep_beg_t];
+	app.h_line_mep_end.XData = [mep_end_t mep_end_t];
 	
 	% reset mep beg & end edit fields
 	app.h_edit_mep_begin.String = num2str(mep_beg_t);

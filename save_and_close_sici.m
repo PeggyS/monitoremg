@@ -142,11 +142,11 @@ try
 				app.sici_info.comments = app.h_mep_analysis_comments.String;
 			end
 			% for emg_rc:
-			if isprop(app, 'EMGDisplayRCUIFigure') && isgraphics(app.h_t_min_line)
-				app.sici_info.mep_beg_t = app.h_t_min_line.XData(1);
+			if isprop(app, 'EMGDisplayRCUIFigure') && isgraphics(app.h_line_mep_beg)
+				app.sici_info.mep_beg_t = app.h_line_mep_beg.XData(1);
 			end
-			if isprop(app, 'isgraphics(app.h_t_min_line)') && isgraphics(app.h_t_max_line)
-				app.sici_info.mep_end_t = app.h_t_max_line.XData(1);
+			if isprop(app, 'isgraphics(app.h_line_mep_beg)') && isgraphics(app.h_line_mep_end)
+				app.sici_info.mep_end_t = app.h_line_mep_end.XData(1);
 			end
 
 			try

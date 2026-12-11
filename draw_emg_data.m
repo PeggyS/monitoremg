@@ -50,8 +50,8 @@ end
 
 % get mep value 
 t_emg = app.h_emg_line.XData;
-t_mep_min = app.h_t_min_line.XData(1);
-t_mep_max = app.h_t_max_line.XData(1);
+t_mep_min = app.h_line_mep_beg.XData(1);
+t_mep_max = app.h_line_mep_end.XData(1);
 mep_seg = app.h_emg_line.YData(t_emg>t_mep_min & t_emg<t_mep_max);
 
 mep_val = max(mep_seg) - min(mep_seg);

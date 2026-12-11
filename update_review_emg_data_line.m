@@ -72,8 +72,8 @@ app.h_pre_stim_emg_pos_std_line.YData = [std_val std_val];
 app.h_pre_stim_emg_neg_std_line.YData = [-std_val -std_val];
 
 % update emg auc patch
-mep_start_time = app.h_t_min_line.XData(1);
-mep_end_time = app.h_t_max_line.XData(1);
+mep_start_time = app.h_line_mep_beg.XData(1);
+mep_end_time = app.h_line_mep_end.XData(1);
 [vertices, faces] = compute_patch(mep_start_time, mep_end_time, app.h_emg_line, 0);
 
 app.h_emg_auc_patch.Vertices = vertices;

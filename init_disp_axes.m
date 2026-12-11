@@ -22,12 +22,12 @@ app.h_cs_line = line(app.h_disp_emg_axes, [0 0], [-1e6 1e6], 'Color', 'red', 'Vi
 
 
 % min & max vertical lines - draggable
-app.h_t_min_line = line(app.h_disp_emg_axes, [15 15], [-1e6 1e6], ...
+app.h_line_mep_beg = line(app.h_disp_emg_axes, [15 15], [-1e6 1e6], ...
   'LineWidth', 2, 'Color', [0 0.9 0]);
-draggable(app.h_t_min_line, 'h', [0 200]);
-app.h_t_max_line = line(app.h_disp_emg_axes, [90 90], [-1e6 1e6], ...
+draggable(app.h_line_mep_beg, 'h', [0 200]);
+app.h_line_mep_end = line(app.h_disp_emg_axes, [90 90], [-1e6 1e6], ...
   'LineWidth', 2, 'Color', [0 0.9 0]);
-draggable(app.h_t_max_line, 'h', [0 200]);
+draggable(app.h_line_mep_end, 'h', [0 200]);
 
 % pre-stim emg std dev line
 app.h_pre_stim_emg_pos_std_line = line(app.h_disp_emg_axes, ...

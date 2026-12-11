@@ -7,7 +7,7 @@ function pushbutton_adj_mep_end(src, evt, app) %#ok<INUSL>
 
 
 % disp('pushbutton_adj_mep_end')
-mep_end_time = app.h_t_max_line.XData(1);
+mep_end_time = app.h_line_mep_end.XData(1);
 
 % mean_emg_data line
 h_mean_mep_line = findobj(app.h_disp_emg_axes, 'Tag', 'mean_mep_line');
@@ -33,7 +33,7 @@ mep_end = x_spline(mep_end_ind);
 if mep_end_time ~= mep_end
 	% fprintf('  MEP end changed from %f to %f\n', mep_end_time, mep_end)
 	% change the mep end line
-	app.h_t_max_line.XData = [mep_end mep_end];
+	app.h_line_mep_end.XData = [mep_end mep_end];
 	mep_end_col = find(contains(app.h_uitable.ColumnName, '>end<'));
 	%  get selected row in the table
 	selected_row = str2double(app.h_edit_epoch.String);

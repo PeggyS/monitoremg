@@ -46,7 +46,7 @@ switch table_col
 	case isi_col  % ISI edited
 		update_review_emg_data_line(app, h_tbl, table_row)
 		update_rc_sici_datapoint(app, table_row, [], [], true)
-% 		mep_line_drag_endfcn(app.h_t_min_line)
+% 		mep_line_drag_endfcn(app.h_line_mep_beg)
 	case {magstim_col, bistim_col}
 		fprintf('rc_dp_tbl_edit_callback: table row %d, col %d edited\n', table_row, table_col)
 		update_rc_sici_datapoint(app, table_row, [], [], true)

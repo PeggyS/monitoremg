@@ -6,7 +6,7 @@ function pushbutton_adj_mep_beg_old_method(src, evt, app) %#ok<INUSL>
 % chosen. Will not work on the mean_emg_line
 
 % disp('pushbutton_adj_mep_beg')
-mep_beg_time = app.h_t_min_line.XData(1);
+mep_beg_time = app.h_line_mep_beg.XData(1);
 
 % mean_emg_data line
 h_mean_mep_line = findobj(app.h_disp_emg_axes, 'Tag', 'mean_mep_line');
@@ -50,7 +50,7 @@ mep_begin = x_spline(peak_ind);
 % change the mep start line
 if mep_begin ~= mep_beg_time
 % 	fprintf('  MEP beg changed from %f to %f\n', mep_beg_time, mep_begin)
-	app.h_t_min_line.XData = [mep_begin mep_begin];
+	app.h_line_mep_beg.XData = [mep_begin mep_begin];
 	latency_col = find(contains(app.h_uitable.ColumnName, '>latency<'));
 	%  get selected row in the table
 	selected_row = str2double(app.h_edit_epoch.String);
