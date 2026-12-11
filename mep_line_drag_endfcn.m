@@ -14,10 +14,10 @@ app.h_edit_mep_dur.String = num2str(t_dur, '%.2f');
 
 % update the check box that it was manually adjusted
 switch h_line.Tag
-	case 'mep_min_line'
+	case 'mep_begin_line'
 		app.h_chkbx_adjust_mep_beg.Value = 1;
 		mep_manual_adjust(app.h_chkbx_adjust_mep_beg, [], app, 'begin')
-	case 'mep_max_line'
+	case 'mep_end_line'
 		app.h_chkbx_adjust_mep_end.Value = 1;
 		mep_manual_adjust(app.h_chkbx_adjust_mep_beg, [], app, 'end')
 end
