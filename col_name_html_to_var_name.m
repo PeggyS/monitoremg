@@ -41,6 +41,10 @@ for col_cnt = 1:length(col_names)
 			var = 'Stim_Type';
 		case '<html><center>Comments</center></html>'
 			var = 'comments';
+		case '<html><center>CSP Offset<br />ms</center></html>'
+			var = 'csp_offset';
+		case '<html><center>CSP %<br />Inhib</center></html>'
+			var = 'csp_pct_inhib';
 	end
 	var_names(col_cnt) = {var};
 end

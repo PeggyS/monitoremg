@@ -24,6 +24,8 @@ if any(strcmp(properties(app), 'h_uitable')) % when used in review_emg_rc.app, d
 	colnames = strrep(colnames, 'Goal_EMG', 'GoalEMG');
 	colnames = strrep(colnames, 'Goal_Min', 'GoalEMGmin');
 	colnames = strrep(colnames, 'Goal_Max', 'GoalEMGmax');
+	colnames = strrep(colnames, 'CSP Offset_ms', 'csp_offset_ms');
+	colnames = strrep(colnames, 'CSP %_Inhib', 'csp_pct_inhib');
 	data.Properties.VariableNames = colnames; 
 else % request the file name	
 	[filename, pathname] = uigetfile('*.txt; *.csv', 'Pick a text file with MagStim_Setting and MEPAmpl_uVPp');
