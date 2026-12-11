@@ -305,7 +305,7 @@ if isempty(app.emg_data_fig) || ~isgraphics(app.emg_data_fig)
 	  'LineWidth', 2, 'Color', [0 0.9 0], 'UserData', app, 'Tag', 'mep_begin_line');
 	draggable(app.h_line_mep_beg, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
 	app.h_line_mep_end = line(app.h_disp_emg_axes, [mep_end_t mep_end_t], [-1e6 1e6], ...
-	  'LineWidth', 2, 'Color', [0 0.9 0], 'UserData', app, 'Tag', 'mep_end_line');
+	  'LineWidth', 2, 'Color', [0 0.9 0.9], 'UserData', app, 'Tag', 'mep_end_line');
 	draggable(app.h_line_mep_end, 'h', [0 200], 'endfcn', @mep_line_drag_endfcn);
 	
 	% pre-stim emg line
