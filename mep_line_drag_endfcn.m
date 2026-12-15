@@ -20,6 +20,13 @@ switch h_line.Tag
 	case 'mep_end_line'
 		app.h_chkbx_adjust_mep_end.Value = 1;
 		mep_manual_adjust(app.h_chkbx_adjust_mep_beg, [], app, 'end')
+		% mep_end_line was changed, so recompute csp if being displayed
+		if app.h_chkbx_csp.Value == 1
+			% change csp offset to Nan so it will be recomputed in csp_chkbox_callback function
+			csp_offset_col = find_uitable_column(app.h_uitable, 'CSP Offset');
+			app.h_uitable.Data{app.row_displayed, csp_offset_col} = NaN;
+			csp_chkbox_callback(app.h_chkbx_csp, [], app)
+		end
 end
 
 % get the selected rows, so if values change and cells become unselected,

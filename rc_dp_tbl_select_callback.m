@@ -87,6 +87,11 @@ app.h_chkbx_adjust_mep_end.Value = app.h_uitable.Data{new_row_to_show, adj_mep_e
 % update emg data
 update_review_emg_data_line(app, h_tbl, new_row_to_show)
 
+% update csp lines, if needed
+if app.h_chkbx_csp.Value == 1
+	csp_chkbox_callback(app.h_chkbx_csp, [], app)
+end
+
 all_selected = selected_rows;
 
 % find the ISI (from the table)

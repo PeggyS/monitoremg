@@ -355,6 +355,7 @@ else % figure already exist, reset to defaults
 	delete(app.h_emg_line)
 	app.h_emg_line = line(app.h_disp_emg_axes, t, zeros(1, seg_num_points), 'LineWidth', 3) ;
 	% reset csp lines
+	app.h_chkbx_csp.Value = 0;
 	delete(app.h_line_emg_rect_smooth)
 	app.h_line_emg_rect_smooth = line(app.h_disp_emg_axes, t, zeros(1, seg_num_points), ...
 		'Color', [1, 0, 0], 'Visible', 'off');
