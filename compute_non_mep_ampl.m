@@ -9,6 +9,7 @@ is_mep_col = find(contains(app.h_uitable.ColumnName, '>Is<'));
 latency_col = find(contains(app.h_uitable.ColumnName, '>latency<'));
 mep_end_col = find(contains(app.h_uitable.ColumnName, '>end<'));
 % mep_ampl_col = find(contains(app.h_uitable.ColumnName, '>MEPAmpl<'));
+csp_offset_col = contains(app.h_uitable.ColumnName, 'CSP Offset');
 
 % keyboard
 % find unique combinations of is_mep, magstim, bistim, and isi
@@ -42,10 +43,18 @@ for u_cnt = 1:length(unq_rows)
 		app.h_uitable.Data(no_mep_rows, latency_col) = {mean_latency};
 		app.h_uitable.Data(no_mep_rows, mep_end_col) = {mean_end};
 
-		% compute amplitude
+		% compute mep amplitude
 		for r_cnt = 1:length(no_mep_rows)
 			selected_row = no_mep_rows(r_cnt);
 			update_table_mep_amplitude(app, selected_row)
+			% if csp checkbox is checked, update csp
+			if app.h_chkbx_csp.Value == 1
+				app.h_uitable.Data{selected_row, csp_offset_col} = NaN;
+% 				app.row_displayed = selected_row; % is updated in update_review_emg_data_line
+				app.h_edit_epoch.String = num2str(selected_row);
+				update_review_emg_data_line(app, app.h_uitable, selected_row)
+				csp_chkbox_callback(app.h_chkbx_csp, [], app)
+			end
 		end
 	end
 end

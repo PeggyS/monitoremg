@@ -358,10 +358,10 @@ tbl = movevars(tbl, {'comments'}, 'After','MEPAUC_uV_ms');
 
 % ======== add csp columns
 if ~any(contains(tbl.Properties.VariableNames, 'csp_offset'))
-	tbl.CSP_offset = nan(height(tbl), 1);
+	tbl.csp_offset = nan(height(tbl), 1);
 end
 if ~any(contains(tbl.Properties.VariableNames, 'csp_pct_inhib'))
-	tbl.CSP_pct_inhib = nan(height(tbl), 1);
+	tbl.csp_pct_inhib = nan(height(tbl), 1);
 end
 % move them to after MEPAUC col
 tbl = movevars(tbl, {'csp_offset' 'csp_pct_inhib'}, 'After','MEPAUC_uV_ms');

@@ -29,19 +29,25 @@ switch h_line.Tag
 		end
 end
 
-% get the selected rows, so if values change and cells become unselected,
-% they can be reselected
-% reselect the cells (if needed)
-jUIScrollPane = findjobj(app.h_uitable);
-jUITable = jUIScrollPane.getViewport.getView;
-j_original_selected_rows = jUITable.getSelectedRows;
-if isempty(j_original_selected_rows)
-	j_original_selected_rows = str2double(app.h_edit_epoch.String)-1;
-% 	return
-end
-% if ~isempty(j_original_selected_rows)
-% 	fprintf('mep_line_drag_endfcn: original table cells selected: %s\n', mat2str(j_original_selected_rows))
+% 2026-12-16: this code for multiple selected rows does nothing. The table rows are unselected
+% once the cursor begins dragging a line
+j_original_selected_rows = str2double(app.h_edit_epoch.String)-1; % java rows were indexed starting with zero
+% in ML 2022b (and maybe earlier) there is uitable property of Multiselect and Selection which would
+% replace the java function findjobj (which causes several warnings)
+
+% % get the selected rows, so if values change and cells become unselected,
+% % they can be reselected
+% % reselect the cells (if needed)
+% jUIScrollPane = findjobj(app.h_uitable);
+% jUITable = jUIScrollPane.getViewport.getView;
+% j_original_selected_rows = jUITable.getSelectedRows;
+% if isempty(j_original_selected_rows)
+% 	j_original_selected_rows = str2double(app.h_edit_epoch.String)-1;
+% % 	return
 % end
+% % if ~isempty(j_original_selected_rows)
+% % 	fprintf('mep_line_drag_endfcn: original table cells selected: %s\n', mat2str(j_original_selected_rows))
+% % end
 
 % recompute the MEP peak to peak value and MEPAUC for 
 % all rows in the data point table if rc display
@@ -142,34 +148,22 @@ for row_cnt = row_indices
 	end
 end
 
-
-% reselect the cells (if needed)
-jUIScrollPane = findjobj(app.h_uitable);
-jUITable = jUIScrollPane.getViewport.getView;
-j_now_selected_rows = jUITable.getSelectedRows;
-if isempty(j_now_selected_rows)
-% 	fprintf('mep_line_drag_endfcn: table cells unselected .. reselecting them\n')
-	for r_cnt = 1:length(j_original_selected_rows)
-		row = j_original_selected_rows(r_cnt);
-		col = 1;
-		jUITable.changeSelection(row,col-1, true, false);
-	end
-else
-% 	fprintf('mep_line_drag_endfcn: table cells stayed selected\n')
-end
-
-% if isprop(app, 'sici_ui') && isfield(app.sici_ui, 'ts_latency') && isgraphics(app.sici_axes)
-% 	stim_type = app.sici_axes.UserData.Stim_Type{j_original_selected_rows(r_cnt)};
-% 	switch stim_type
-% 		case 'Test Stim'
-% 			info_var = 'ts';
-% 		case 'SICI'
-% 			info_var = 'sici';
-% 		case 'ICF'
-% 			info_var = 'icf';
+% 2026-12-16: commented out as unused
+% % reselect the cells (if needed)
+% jUIScrollPane = findjobj(app.h_uitable);
+% jUITable = jUIScrollPane.getViewport.getView;
+% j_now_selected_rows = jUITable.getSelectedRows;
+% if isempty(j_now_selected_rows)
+% % 	fprintf('mep_line_drag_endfcn: table cells unselected .. reselecting them\n')
+% 	for r_cnt = 1:length(j_original_selected_rows)
+% 		row = j_original_selected_rows(r_cnt);
+% 		col = 1;
+% 		jUITable.changeSelection(row,col-1, true, false);
 % 	end
-% 	update_sici_mep_latency(app, info_var, j_original_selected_rows'+1)
+% else
+% % 	fprintf('mep_line_drag_endfcn: table cells stayed selected\n')
 % end
+
 
 end %function
 

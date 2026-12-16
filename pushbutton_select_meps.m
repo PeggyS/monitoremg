@@ -4,9 +4,11 @@ function pushbutton_select_meps(~, ~, app)
 % exceeding their std dev lines
 
 % get the currently selected table row
-jUIScrollPane = findjobj(app.h_uitable);
-jUITable = jUIScrollPane.getViewport.getView;
-j_now_selected_rows = jUITable.getSelectedRows; % zero indexed
+% changed 2026-12-16 to use indices stored in  h_uitable.UserData (data is set in rc_dp_tbl_select_callback
+j_now_selected_rows = app.h_uitable.UserData.Selection(:,1)-1;  % zero indexed
+% jUIScrollPane = findjobj(app.h_uitable);
+% jUITable = jUIScrollPane.getViewport.getView;
+% j_now_selected_rows = jUITable.getSelectedRows; % zero indexed
 if isempty(j_now_selected_rows)
 	disp('no table rows selected.')
 	return
@@ -14,13 +16,13 @@ end
 if length(j_now_selected_rows) > 1
 	disp(['More than 1 row selected. Using row ' num2str(j_now_selected_rows(1)+1) ' stim values.'])
 end
-% toggle the current rows off
-for r_cnt = 1:length(j_now_selected_rows)
-	row = j_now_selected_rows(r_cnt);
-	col = 1;
-	% toggle the row
-	jUITable.changeSelection(row,col-1, true, false);
-end
+% % toggle the current rows off
+% for r_cnt = 1:length(j_now_selected_rows)
+% 	row = j_now_selected_rows(r_cnt);
+% 	col = 1;
+% 	% toggle the row
+% 	jUITable.changeSelection(row,col-1, true, false);
+% end
 
 % find the column indices in the table
 % epoch_col = find(contains(app.h_uitable.ColumnName, 'Epoch'));
@@ -97,15 +99,15 @@ for r_cnt = 1:length(all_rows)
 end
 
 
-% select those rows in the table
-jUIScrollPane = findjobj(app.h_uitable);
-jUITable = jUIScrollPane.getViewport.getView;
-% j_now_selected_rows = jUITable.getSelectedRows; 
-for r_cnt = 1:length(mep_rows)
-	row = mep_rows(r_cnt);
-	col = 1;
-	% toggle the row
-	jUITable.changeSelection(row-1, col-1, true, false);
-end
+% % select those rows in the table
+% jUIScrollPane = findjobj(app.h_uitable);
+% jUITable = jUIScrollPane.getViewport.getView;
+% % j_now_selected_rows = jUITable.getSelectedRows; 
+% for r_cnt = 1:length(mep_rows)
+% 	row = mep_rows(r_cnt);
+% 	col = 1;
+% 	% toggle the row
+% 	jUITable.changeSelection(row-1, col-1, true, false);
+% end
 
 end % function

@@ -7,6 +7,9 @@ function auto_adjust_mep_beg_end(src, evt, app)
 pushbutton_select_meps(src, evt, app)
 
 % get the currently selected table rows
+% changed 2026-12-16 to use indices stored in  h_uitable.UserData (data is set in rc_dp_tbl_select_callback
+j_now_selected_rows = app.h_uitable.UserData.Selection(:,1)-1;  % zero indexed
+
 jUIScrollPane = findjobj(app.h_uitable);
 jUITable = jUIScrollPane.getViewport.getView;
 j_now_selected_rows = jUITable.getSelectedRows; % zero indexed
