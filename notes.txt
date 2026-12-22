@@ -38,6 +38,9 @@ dragging lines in real-time display mep does not have an endfcn, so dragging the
 	- between 2019-06-01 and 2022-07-15
 	- after 2022-07-15:
 		- Use, magstim_val, bistim_val, isi_ms, effective_so
+    2026-12-22: 
+        - saving a longer epoch from the button in the parameters tab or review_emg_rc will create a file with the pre and post emg times in the format of a _emg_data.txt file. When the new file is read in, it changes the pre and post emg times saved in app.params.
+        - In review_emg_rc, parameters panel, the pre EMG Range edit fields are used for the prestim/baseline mean emg level and standard deviation (and info for CSP). After changing the edit value, something else needs to happen to update the emg baseline/std levels (like change to a different epoch.)
 
 review_emg_rc - first looks in the analysis hierarchy for *_datapoints.csv. If it's not found there, then it looks in the data hierarchy.
 	- rc datapoints are read in and put in rc fig then previous rc_fit_info.txt is looked for and if exists, read in and then info is updated in the figure. display_rc_fit_info_on_axes.m is called from get_previous_rc_or_sici_info.m

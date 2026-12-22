@@ -1,10 +1,10 @@
 function save_computed_mep_info(~, ~, app)
 
-% save data point table
-dp_save_file = app.DatapointsCSVEditField.Value;
+% save data point table in file name based on emg_data.txt file
+emg_data_fname = app.EMGDataTxtEditField.Value;
 % if the current directory has '/data/' in it then change it
 % '/analysis/' to save the output there
-[save_loc, save_f, save_ext] = fileparts(dp_save_file);
+[save_loc, emg_fn, emg_ext] = fileparts(emg_data_fname);
 if contains(save_loc, [filesep 'data' filesep], 'IgnoreCase', true)
 	save_loc = strrep(lower(save_loc), [filesep 'data' filesep], [filesep 'analysis' filesep]);
 	% ask to create the folder if it doesn't exist
@@ -24,7 +24,9 @@ if contains(save_loc, [filesep 'data' filesep], 'IgnoreCase', true)
 		end
 	end
 end
-datapoint_fname = fullfile(save_loc, [save_f save_ext]);
+% 
+save_fn = strrep(emg_fn, 'emg_data', 'datapoints');
+datapoint_fname = fullfile(save_loc, [save_fn '.csv']);
 tbl_to_save = cell2table(app.h_uitable.Data, 'VariableNames', ...
 			col_name_html_to_var_name(app.h_uitable.ColumnName));
 
