@@ -313,7 +313,8 @@ if isempty(app.emg_data_fig) || ~isgraphics(app.emg_data_fig)
 	% csp offset vertical line
 	csp_offset = 100;
 	app.h_line_csp_offset = line(app.h_disp_emg_axes, [csp_offset csp_offset], [-1e6 1e6], ...
-		'LineWidth', 2, 'Color', [0.9 0.9 0], 'Visible', 'off');
+		'LineWidth', 2, 'Color', [0.9 0.9 0], 'UserData', app, 'Tag', 'csp_offset_line', 'Visible', 'off');
+	draggable(app.h_line_csp_offset, 'h', [0 1000], 'endfcn', @csp_line_drag_endfcn);
 
 	% lines at x,y = 0,0
 	line(app.h_disp_emg_axes, app.h_disp_emg_axes.XLim, [0 0]);
@@ -346,7 +347,7 @@ if isempty(app.emg_data_fig) || ~isgraphics(app.emg_data_fig)
 	app.h_emg_auc_patch.FaceAlpha = 0.5;
 	app.h_emg_auc_patch.Visible = 'off';
 
-else % figure already exist, reset to defaults
+else % figure already exists, reset to defaults
 	% reset the data line
 	seg_time = (app.params.postTriggerTime + abs(app.params.preTriggerTime)) / 1000;
 	seg_num_points = round(app.params.sampFreq*seg_time);

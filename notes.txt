@@ -21,7 +21,7 @@ sharing of info between apps uses memmapfile
 		- flag to store data or not
 		
 
-magspy - reads (spies on) magstim communication between Brainsight and Magstim
+magspy.mlapp - reads (spies on) magstim communication between Brainsight and Magstim
 	- needs special serial connector with the write pin disconnected ? (from what I recall - this could be wrong)
 	- 
 
@@ -42,7 +42,7 @@ dragging lines in real-time display mep does not have an endfcn, so dragging the
         - saving a longer epoch from the button in the parameters tab or review_emg_rc will create a file with the pre and post emg times in the format of a _emg_data.txt file. When the new file is read in, it changes the pre and post emg times saved in app.params.
         - In review_emg_rc, parameters panel, the pre EMG Range edit fields are used for the prestim/baseline mean emg level and standard deviation (and info for CSP). After changing the edit value, something else needs to happen to update the emg baseline/std levels (like change to a different epoch.)
 
-review_emg_rc - first looks in the analysis hierarchy for *_datapoints.csv. If it's not found there, then it looks in the data hierarchy.
+review_emg_rc.mlapp - first looks in the analysis hierarchy for *_datapoints.csv. If it's not found there, then it looks in the data hierarchy.
 	- rc datapoints are read in and put in rc fig then previous rc_fit_info.txt is looked for and if exists, read in and then info is updated in the figure. display_rc_fit_info_on_axes.m is called from get_previous_rc_or_sici_info.m
 	- sici datapoints are read in, as they are added to the figure, the mean and confidence interval lines are computed and updated in the sici figure. If an existing sici_info.txt file is found and read in, then read in values are compared to what is in the sici fig. If the figure mean values are not the same as the ones in the file, then info is sent to the command window and beeps.
     - emg_data.txt file: old data: emg_data file date may not trigger the correct emg_data_num_vals_ignore. If there is a text file ('emg_data_num_vals_ignore.txt') in the folder with the data, then read in the value from that

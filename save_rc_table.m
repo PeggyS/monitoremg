@@ -14,7 +14,7 @@ if ishandle(emg_fig)
 end
 
 if height(data) > 0
-	% write the stimulatore setup
+	% write the stimulator setup
 	fid = fopen(fname, 'wt');
 	if fid > 0
 		fprintf(fid, '%s\n', stimulator_setup);
