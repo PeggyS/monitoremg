@@ -1,8 +1,8 @@
 function csp_chkbox_callback(source, event, app)
 if app.h_chkbx_csp.Value  % if the box is checked and lines should become visible
 	% compute rectified and smoothed emg
-% 	comp_rect_smooth_emg(app)
-	comp_deriv_rectified_emg(app)
+ 	comp_rect_smooth_emg(app)
+% 	comp_deriv_rectified_emg(app)
 
 	% compute csp threshold
 	comp_csp_threshold(app)

@@ -12,9 +12,9 @@ end % comp_rect_smooth_emg function
 
 % =====================================
 function windowAvgData = computeWindowAvg(t, data)
-% use filter to do a moving window average over the number of points in a 10 ms window
+% use filter to do a moving window average over the number of points in a 5 ms window
 
-window = 10;
+window = 1;
 % number of points in the window
 npoints = sum(t>=0 & t < window); % use time vector to determine number of points 
 b = ones(1,npoints)/npoints;	% b coeffs, e.g. [1 1 1 1 1]/5 for 5 points window average

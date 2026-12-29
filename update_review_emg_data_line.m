@@ -42,7 +42,14 @@ else
 end
 tmp_data = app.emg_data(new_row, app.emg_data_num_vals_ignore+1:end);
 
-app.h_emg_line.YData = [tmp_data(isi_shift_pts+1:end) nan(1,isi_shift_pts)];
+if app.HPfilterfreqEditField.Value > 0
+	% if high pass filtering the data
+	hpFiltData = filtfilt(app.hpFilt.b, app.hpFilt.a, tmp_data);
+	app.h_emg_line.YData = [hpFiltData(isi_shift_pts+1:end) nan(1,isi_shift_pts)];
+else
+	% not filtering the data
+	app.h_emg_line.YData = [tmp_data(isi_shift_pts+1:end) nan(1,isi_shift_pts)];
+end
 
 % update conditioning stim line h_cs_line
 app.h_cs_line.XData = -isi_ms*[1 1];
