@@ -5,6 +5,6 @@ right_time = min([app.preEmgMaxEditField.Value app.h_cs_line.XData]); % max time
 pre_stim_data = emg_data.YData(emg_data.XData>=left_time ...
 	& emg_data.XData<right_time);
 
-std_val = std(pre_stim_data);
+std_val = std(abs(pre_stim_data));
 
 end

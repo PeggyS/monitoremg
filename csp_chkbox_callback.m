@@ -9,7 +9,7 @@ if app.h_chkbx_csp.Value  % if the box is checked and lines should become visibl
 	
 	% get csp offset from table, if not in table, compute it and update the table
 	csp_offset_col = find_uitable_column(app.h_uitable, 'CSP Offset');
-	csp_pct_inhib_col = find_uitable_column(app.h_uitable, 'CSP %');
+% 	csp_pct_inhib_col = find_uitable_column(app.h_uitable, 'CSP %');
 	csp_offset = app.h_uitable.Data{app.row_displayed, csp_offset_col};
 
 	% if the source is csp_offset_line (from csp_line_drag_endfcn), then update the table with the
@@ -30,9 +30,9 @@ if app.h_chkbx_csp.Value  % if the box is checked and lines should become visibl
 	if ~strcmp(source.Tag, 'csp_offset_line')
 		app.h_line_csp_offset.XData = [csp_offset csp_offset];
 	end
-	% compute pct inhibition
-	pctInhib = compute_pct_inhib(app);
-	app.h_uitable.Data{app.row_displayed, csp_pct_inhib_col} = pctInhib;
+% 	% compute pct inhibition
+% 	pctInhib = compute_pct_inhib(app);
+% 	app.h_uitable.Data{app.row_displayed, csp_pct_inhib_col} = pctInhib;
 end
 
 % change line visibilities
